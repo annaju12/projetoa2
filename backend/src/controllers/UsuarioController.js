@@ -8,17 +8,23 @@ export default class UsuarioController {
     static listar(req, res) {
         const dados = fs.readFileSync(caminhoArquivo);
         const usuarios = JSON.parse(dados);
-        res.json(usuarios);
+
+        res.json({
+            data: usuarios,
+            count: usuarios.length
+        });
     }
 
     static criar(req, res) {
-        const { nome, email } = req.body;
+        const { name, email, age } = req.body;
 
-        if (!nome || !email) {
-            return res.status(400).json({ mensagem: "Nome e email são obrigatórios" });
+        if (!name || !email || !age) {
+            return res.status(400).json({
+                message: "Name, email e age são obrigatórios"
+            });
         }
 
-        const novoUsuario = new Usuario(nome, email);
+        const novoUsuario = new Usuario(name, email, age);
 
         const dados = fs.readFileSync(caminhoArquivo);
         const usuarios = JSON.parse(dados);
@@ -27,6 +33,9 @@ export default class UsuarioController {
 
         fs.writeFileSync(caminhoArquivo, JSON.stringify(usuarios, null, 2));
 
-        res.status(201).json(novoUsuario);
+        res.status(201).json({
+            message: "Usuário cadastrado com sucesso!",
+            data: novoUsuario
+        });
     }
 }

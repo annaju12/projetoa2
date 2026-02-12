@@ -3,7 +3,7 @@ import UsuarioController from '../controllers/UsuarioController.js';
 
 const router = express.Router();
 
-router.get('/usuarios', UsuarioController.listar);
-router.post('/usuarios', UsuarioController.criar);
+router.get('/users', UsuarioController.listar);
+router.post('/users', UsuarioController.criar);
 
 export default router;

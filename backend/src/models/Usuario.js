@@ -1,7 +1,8 @@
 export default class Usuario {
-    constructor(nome, email) {
+    constructor(name, email, age) {
         this.id = Date.now();
-        this.nome = nome;
+        this.name = name;
         this.email = email;
+        this.age = age;
     }
 }
